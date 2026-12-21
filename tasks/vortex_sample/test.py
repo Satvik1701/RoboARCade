@@ -83,8 +83,8 @@ def test_vortex_control_sampling_and_accumulated_lamp(mixer, monkeypatch):
     mixer.dynamics.physics_step(mixer)
     driver = mixer.dynamics
     monkeypatch.setattr(driver, "forces", lambda env: (0.3, 0.3))
-    monkeypatch.setattr("tasks.vortex_sample.dynamics._grasped", lambda env, obj: True)
-    for i in range(5):
+    monkeypatch.setattr("tasks.vortex_sample.dynamics._grasped", lambda env, obj: False)
+    for i in range(40):
         mixer.num_step += 1
         mixer.data.joint("platform_pivot").qvel[0] = 180
         driver.physics_step(mixer)
@@ -103,12 +103,12 @@ def test_vortex_control_sampling_and_accumulated_lamp(mixer, monkeypatch):
     assert mixer.data.userdata[0] == 0
 
 
-def test_vortex_unheld_sample_cannot_mix(mixer, monkeypatch):
+def test_vortex_held_sample_cannot_mix(mixer, monkeypatch):
     dial(mixer, 5, 0.4)
     mixer.dynamics.physics_step(mixer)
     driver = mixer.dynamics
     monkeypatch.setattr(driver, "forces", lambda env: (0.3, 0.3))
-    monkeypatch.setattr("tasks.vortex_sample.dynamics._grasped", lambda env, obj: False)
+    monkeypatch.setattr("tasks.vortex_sample.dynamics._grasped", lambda env, obj: True)
     for _ in range(10):
         mixer.num_step += 1
         mixer.data.joint("platform_pivot").qvel[0] = 180
@@ -139,7 +139,7 @@ def test_vortex_reset_randomize_and_rewind_repaint(mixer):
     mixer.data.userdata[0] = 3
     mixer.data.userdata[2] = 0
     before = mixer.checkpoint()
-    mixer.data.userdata[0] = 5
+    mixer.data.userdata[0] = 40
     mixer.data.userdata[2] = 1
     driver.paint(mixer)
     assert mixer.model.geom("mix_lamp").rgba[1] == 1
@@ -165,10 +165,10 @@ def test_vortex_grading_requires_mix_then_stopped_and_return(mixer):
     assert check(mixer) is False
     assert check(mixer) is False
     assert check.at == 2
-    mixer.data.userdata[0] = 4
+    mixer.data.userdata[0] = 39
     assert check(mixer) is False
     assert check.at == 2
-    mixer.data.userdata[0] = 5
+    mixer.data.userdata[0] = 40
     assert check(mixer) is False
     assert check.at == 3
     dial(mixer, 5, 0)
@@ -184,11 +184,29 @@ def test_vortex_grading_requires_mix_then_stopped_and_return(mixer):
     assert check(mixer) is False
 
 
+@pytest.mark.parametrize("degrees", [18, 29])
+def test_vortex_allows_upright_wobble_without_contact(mixer, degrees):
+    # The spinning platform can briefly lift the tube off the holder.
+    angle = np.radians(degrees)
+    a = mixer._obj_qadr["tube"]
+    mixer.data.qpos[a:a + 3] = mixer.data.geom("holder_floor").xpos + [0, 0, 0.04]
+    mixer.data.qpos[a + 3:a + 7] = [np.cos(angle / 2), np.sin(angle / 2), 0, 0]
+    mixer.forward()
+    grade = predicates.task_grade(mixer.task)
+    assert grade.INVARIANT(predicates.Scene(mixer))
+    for _ in range(5):
+        mixer._check(mixer)
+    assert not mixer._check.dead
+    assert mixer._check.at == 0
+
+
 def test_vortex_tilt_invariant_latches_failure(mixer):
-    angle = np.radians(16)
+    angle = np.radians(31)
     a = mixer._obj_qadr["tube"]
     mixer.data.qpos[a + 3:a + 7] = [np.cos(angle / 2), np.sin(angle / 2), 0, 0]
     mixer.forward()
+    grade = predicates.task_grade(mixer.task)
+    assert not grade.INVARIANT(predicates.Scene(mixer))
     for _ in range(5):
         assert mixer._check(mixer) is False
     assert mixer._check.dead
@@ -198,11 +216,11 @@ def test_vortex_tilt_invariant_latches_failure(mixer):
     assert mixer._check.dead
 
 
-def test_vortex_liquid_relaxes_without_grasp_credit(mixer, monkeypatch):
+def test_vortex_liquid_relaxes_without_credit_while_held(mixer, monkeypatch):
     dial(mixer, 5, 0.4)
     driver = mixer.dynamics
     monkeypatch.setattr(driver, "forces", lambda env: (0.3, 0.3))
-    monkeypatch.setattr("tasks.vortex_sample.dynamics._grasped", lambda env, obj: False)
+    monkeypatch.setattr("tasks.vortex_sample.dynamics._grasped", lambda env, obj: True)
     mixer.data.joint("platform_pivot").qvel[0] = 180
     driver.physics_step(mixer)
     response = mixer.data.userdata[2]
@@ -242,3 +260,22 @@ def test_userdata_in_inclusive_bounds_and_description():
     env.data.userdata[1] = 6
     assert check(env) is False
     assert "scene state 1" in predicates.describe(spec, "vortex_sample")[0][1]
+
+
+@pytest.mark.parametrize("detent", [5, 10])
+def test_released_tube_stays_in_holder_while_mixing(mixer, detent):
+    m, d = mixer.model, mixer.data
+    floor = m.geom("holder_floor")
+    q = mixer._obj_qadr["tube"]
+    d.qpos[q:q + 3] = d.geom(floor.id).xpos + [0, 0, .003]
+    d.qpos[q + 3:q + 7] = [1, 0, 0, 0]
+    mixer.forward()
+    controls(mixer, 10)
+    dial(mixer, detent, .78)
+    for _ in range(100):
+        controls(mixer, 1)
+        offset = d.body("tube").xpos - d.geom(floor.id).xpos
+        assert np.linalg.norm(offset[:2]) < .006
+        assert abs(offset[2]) < .01
+        assert d.body("tube").xmat[-1] > np.cos(np.radians(30))
+    assert d.userdata[0] == mixer.spec["vortex"]["mix_steps"]
