@@ -68,6 +68,28 @@
           file="../tasks/autobio/set_up_pcr_run/plate-seat-y-rail.obj" />
     <mesh name="pcr_plate_96well-visual_visual" file="container/pcr_plate_96well_vis/visual.obj" scale="0.00085 0.00085 0.00085" />
     <mesh class="inertia" name="pcr_plate_inertia" file="container/pcr_plate_96well_vis/visual.obj" scale="0.00085 0.00085 0.00085" />
+    <!-- Internal latch cam. A 104.7 mm sector around the lid hinge, sampled
+         every 0.12 rad from 0.281 rad. The radial edge clears the pin at closure. -->
+    <mesh name="latch_cam" vertex="
+          -0.008 0 0   0.008 0 0
+          -0.008 0.1005935 0.0290350   0.008 0.1005935 0.0290350
+          -0.008 0.0963943 0.0408685   0.008 0.0963943 0.0408685
+          -0.008 0.0908086 0.0521142   0.008 0.0908086 0.0521142
+          -0.008 0.0839169 0.0626103   0.008 0.0839169 0.0626103
+          -0.008 0.0758182 0.0722059   0.008 0.0758182 0.0722059
+          -0.008 0.0666290 0.0807630   0.008 0.0666290 0.0807630
+          -0.008 0.0564815 0.0881585   0.008 0.0564815 0.0881585
+          -0.008 0.0455217 0.0942861   0.008 0.0455217 0.0942861
+          -0.008 0.0339071 0.0990575   0.008 0.0339071 0.0990575
+          -0.008 0.0218049 0.1024043   0.008 0.0218049 0.1024043
+          -0.008 0.0093890 0.1042782   0.008 0.0093890 0.1042782
+          -0.008 -0.0031618 0.1046522   0.008 -0.0031618 0.1046522
+          -0.008 -0.0156673 0.1035211   0.008 -0.0156673 0.1035211
+          -0.008 -0.0279473 0.1009011   0.008 -0.0279473 0.1009011
+          -0.008 -0.0398254 0.0968299   0.008 -0.0398254 0.0968299
+          -0.008 -0.0511308 0.0913659   0.008 -0.0511308 0.0913659
+          -0.008 -0.0617007 0.0845879   0.008 -0.0617007 0.0845879
+          -0.008 -0.0713832 0.0765933   0.008 -0.0713832 0.0765933"/>
   </asset>
 
   <worldbody>
@@ -107,6 +129,9 @@
       <geom class="collision" type="box" size="0.16531634 0.064804 0.00545543" pos="0 0.09293923 0.09345097" condim="4" friction="1 0.3 0.0001" solimp="0.998 0.998" solref="0.004 1" />
       <geom class="collision" type="box" size="0.11763413 0.03564314 0.01211631" pos="0 -0.11857569 0.10963205" condim="4" friction="1 0.3 0.0001" solimp="0.998 0.998" solref="0.004 1" />
       <geom class="collision" type="box" size="0.07844975 0.00706048 0.00431473" pos="0 0.04603181 0.1023905" condim="4" friction="1 0.3 0.0001" solimp="0.998 0.998" solref="0.004 1" />
+      <!-- Only the pin contacts this guide. Neither surface affects the hand or plate. -->
+      <geom name="latch_guide" type="mesh" mesh="latch_cam" pos="-0.065 -0.111006 0.116730"
+            contype="0" conaffinity="0" mass="0" group="5" rgba="0 0 0 0" />
       <body name="lid" pos="-0 -0.11407998 0.14201831" quat="0 -0 -0.15695801 0.98760528">
         <joint name="lid" type="hinge" pos="-0.07835153 0.00491715 -0.02499539" axis="-1 -0 0" range="-1.9 0" damping="1.0" />
         <geom class="visual" mesh="lid_visual_0" material="lid_0" />
@@ -119,6 +144,9 @@
         <geom class="collision" type="box" size="0.07097511 0.00581996 0.02001498" pos="0.07156257 0.00738207 0.04790889" quat="0.4999889 -0.49998886 0.5000111 0.50001114" condim="4" friction="1 0.3 0.0001" solimp="0.998 0.998" solref="0.004 1" />
         <geom class="collision" type="box" size="0.05709077 0.05115333 0.01804068" pos="-0.00213858 0.04121279 0.05533712" quat="0.70710681 -0.70710675 0 0" condim="4" friction="1 0.3 0.0001" solimp="0.998 0.998" solref="0.004 1" />
         <body name="lid_lever" pos="0.00000001 0.02497296 0.01787273" quat="0.99983132 0.01836635 0 -0">
+          <!-- A pin on a 20 mm crank reaches the guide before the spring detent. -->
+          <geom name="latch_pin" type="sphere" size="0.0018" pos="0.065 0.01390985 0.06235223"
+                contype="0" conaffinity="0" mass="0" group="5" rgba="0 0 0 0" />
           <joint name="lid_lever" type="hinge" pos="0.05808487 0.02498769 0.04570046" axis="-1 -0 -0" range="-0.94 0" armature="0.0005" user="2" damping="0.036310" />
           <geom class="visual" mesh="lid_lever_visual_0" material="lid_lever_0" />
           <geom class="visual" mesh="lid_lever_visual_1" material="lid_lever_1" />
@@ -179,6 +207,9 @@
       <geom class="inertia" mesh="pcr_plate_inertia" density="905" />
     </body>
   </worldbody>
+  <contact>
+    <pair geom1="latch_guide" geom2="latch_pin" condim="1" solref="0.002 1" solimp="0.998 0.998" />
+  </contact>
   <tendon>
     <fixed name="lid_lever_0" stiffness="0.363102" springlength="-0.940000">
       <joint joint="lid_lever" coef="1" />

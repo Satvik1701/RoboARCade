@@ -98,3 +98,34 @@ def test_fabrica_pose_within_axis_only_frees_the_spin():
     assert check(env_with(tilt)) is False
     assert predicates._build({**spec, "axis": None})(env_with(spin)) is False
     assert "spin free" in predicates.describe({"pred": "all", "of": [spec]})[1][1]
+
+
+@pytest.mark.parametrize("task,loose", [
+    ("beam", "stray_gamepad"),
+    ("cooling_manifold", "stray_gamepad"),
+    ("gamepad", "part0"),
+])
+def test_round_piece_settles_on_table(task, loose):
+    env = SimEnv(task, seed=2)
+    env.reset(seed=2)
+    body = env.data.body(loose)
+    pos, quat = body.xpos.copy(), body.xquat.copy()
+    for _ in range(3):
+        mujoco.mj_step(env.model, env.data, nstep=round(1 / env.model.opt.timestep))
+        assert np.linalg.norm(body.xpos - pos) < .0005
+        assert abs(body.xquat @ quat) > np.cos(np.radians(1) / 2)
+
+
+@pytest.mark.parametrize("seed", [1, 14, 16])
+def test_beam_posts_and_crossbar_settle_upright(seed):
+    env = SimEnv("beam", seed=seed)
+    env.reset(seed=seed)
+    for name in ("part1", "part2", "part3", "part6"):
+        assert env.data.body(name).xmat[-1] > np.cos(np.radians(2))
+    # A post can still turn in its socket after the initial rest check.
+    posts = [env.data.body(name) for name in ("part2", "part3")]
+    initial = [body.xquat.copy() for body in posts]
+    for _ in range(3):
+        mujoco.mj_step(env.model, env.data, nstep=round(1 / env.model.opt.timestep))
+        for body, quat in zip(posts, initial):
+            assert abs(body.xquat @ quat) > np.cos(np.radians(1) / 2)

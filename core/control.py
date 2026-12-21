@@ -130,11 +130,18 @@ class WaypointController:
             recorder.record(ActMode.Interpolate, obs)
 
     def _payload(self, arm):
-        geoms = self._held_payload_geoms(arm)
-        if not geoms:
+        env, m = self.env, self.env.model
+        if env.curr_gripper_open[arm]:
             return None
-        m = self.env.model
-        bodies = np.unique(m.geom_bodyid[np.fromiter(geoms, dtype=int)])
+        # Contact exemptions also cover pushing. Compensate only the rigid part
+        # held by both fingers, never its jointed parent or siblings. Sliding
+        # parts are supported by their guides.
+        roots = {int(m.body_weldid[b]) for b in env.held_bodies(arm)}
+        roots = {b for b in roots
+                 if b and m.jnt_type[m.body_jntadr[b]] != mujoco.mjtJoint.mjJNT_SLIDE}
+        if not roots:
+            return None
+        bodies = np.flatnonzero(np.isin(m.body_weldid, list(roots)))
         masses = m.body_mass[bodies]
         loaded = masses > 0
         if not np.any(loaded):

@@ -36,11 +36,16 @@
    "other_contacts": "unchanged, including gripper and table"
   },
   "welded_to_part1": [
-   "part0"
-  ]
+   "part0",
+   "part2",
+   "part3",
+   "part4",
+   "part6"
+  ],
+  "stray_gamepad": "Six-dimensional contacts enable 0.3 mm rolling resistance on the loose distractor."
  },
  "files": {
-  "scene.xml": "d47ca819ed9592ee",
+  "scene.xml": "972967fc308f6bab",
   "task.json": "4aa3631c4a8905e3"
  },
  "mjfit": {
