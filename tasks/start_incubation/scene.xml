@@ -2,8 +2,7 @@
   <!-- assetdir, not meshdir: the mixer carries textures as well as meshes -->
   <compiler angle="radian" assetdir="../../../autobio" />
   <size nuserdata="44" />
-  <!-- Resolve light tube contacts accurately enough to keep the round tips resting on the table. -->
-  <option integrator="implicitfast" impratio="20" density="1.2" viscosity="2e-05" cone="elliptic" tolerance="1e-10" />
+  <option integrator="implicitfast" impratio="20" density="1.2" viscosity="2e-05" cone="elliptic" />
   <visual>
     <map znear="0.001" shadowclip="0.04" />
     <quality shadowsize="4096" />
@@ -14,9 +13,6 @@
     <default class="visual">
       <geom type="mesh" contype="0" conaffinity="0" density="0" group="2" />
       <mesh inertia="shell" />
-      <default class="insert_visual">
-        <geom material="body_3" />
-      </default>
     </default>
     <default class="inertia">
       <geom type="mesh" contype="0" conaffinity="0" group="5" />
@@ -24,22 +20,9 @@
     </default>
     <default class="collision">
       <geom type="mesh" contype="0" conaffinity="1" density="0" group="3" />
-      <!-- Smooth insert walls take precedence over the tube's high-friction grasp surface. -->
-      <default class="insert_contact">
-        <geom priority="2" friction="0.25 0.002 0.0001" solimp="0.998 0.998" solref="0.004 1" />
-      </default>
     </default>
   </default>
   <asset>
-    <!-- One 22.5 degree sector of a tapered well insert. Local +Y is up.
-         The bore follows the tube taper for 14 mm, then flares to guide entry.
-         The floor stays at the original well site. Both views and contacts use this mesh. -->
-    <mesh name="well_insert_sector" scale=".001 .001 .001" vertex="
-      2.2 0 -0.4376072   2.2 0 0.4376072
-      5.28 14 -1.0502573   5.28 14 1.0502573
-      7.2 17 -1.4321690   7.2 17 1.4321690
-      7.9 17 -1.5714077   7.9 17 1.5714077
-      7.9 0 -1.5714077   7.9 0 1.5714077" />
     <texture type="skybox" builtin="gradient" rgb1="0.85 0.87 0.90" rgb2="0.30 0.34 0.40" width="256" height="1536" />
     <material name="bench_mat" rgba="0.80 0.81 0.82 1" specular="0.2" shininess="0.25" />
     <mesh class="visual" name="body_visual_0" file="instrument/thermal_mixer_eppendorf_c/body-visual-0.obj" />
@@ -8334,174 +8317,30 @@
       </body>
       <!-- END GENERATED PANEL CONTROLS -->
       <body name="thermoblock">
-        <frame pos="-0.006203654881 0.06649667916 0.03818056613">
-          <site name="machine_well_r0_c0" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="-0.006203654881 0.06649667916 0.02022016876">
-          <site name="machine_well_r0_c1" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="-0.005571209988 0.06649443611 0.002538588759">
-          <site name="machine_well_r0_c2" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="-0.005571209988 0.06649443611 -0.01640418876">
-          <site name="machine_well_r0_c3" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="-0.006203654881 0.06649667916 -0.03408576596">
-          <site name="machine_well_r0_c4" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="-0.006203654881 0.06649667916 -0.0520461647">
-          <site name="machine_well_r0_c5" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.0119402 0.06643226861 0.03836893793">
-          <site name="machine_well_r1_c0" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.0119402 0.06643226861 0.02040854">
-          <site name="machine_well_r1_c1" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.01257264486 0.06643002055 0.00272696">
-          <site name="machine_well_r1_c2" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.01257264486 0.06643002055 -0.01659256">
-          <site name="machine_well_r1_c3" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.0119402 0.06643226861 -0.03427414">
-          <site name="machine_well_r1_c4" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.0119402 0.06643226861 -0.05223453821">
-          <site name="machine_well_r1_c5" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.02979060793 0.06636889195 0.03822582124">
-          <site name="machine_well_r2_c0" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.02979060793 0.06636889195 0.02026542207">
-          <site name="machine_well_r2_c1" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.0304230529 0.06636665055 0.002583842074">
-          <site name="machine_well_r2_c2" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.0304230529 0.06636665055 -0.01644944207">
-          <site name="machine_well_r2_c3" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.02979060793 0.06636889195 -0.03413102207">
-          <site name="machine_well_r2_c4" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.02979060793 0.06636889195 -0.05209142207">
-          <site name="machine_well_r2_c5" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.04751090653 0.06630598888 0.03822582124">
-          <site name="machine_well_r3_c0" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.04751090653 0.06630598888 0.02026542207">
-          <site name="machine_well_r3_c1" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.04814335166 0.06630374222 0.002583842074">
-          <site name="machine_well_r3_c2" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.04814335166 0.06630374222 -0.01644944207">
-          <site name="machine_well_r3_c3" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.04751090653 0.06630598888 -0.03413102207">
-          <site name="machine_well_r3_c4" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
-        <frame pos="0.04751090653 0.06630598888 -0.05209142207">
-          <site name="machine_well_r3_c5" type="box" group="3" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
-          <replicate count="16" euler="0 0.3926990817 0">
-            <geom class="insert_visual" mesh="well_insert_sector" />
-            <geom class="insert_contact" mesh="well_insert_sector" />
-          </replicate>
-        </frame>
+        <site name="machine_well_r0_c0" type="box" group="3" pos="-0.006203654881 0.06649667916 0.03818056613" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r0_c1" type="box" group="3" pos="-0.006203654881 0.06649667916 0.02022016876" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r0_c2" type="box" group="3" pos="-0.005571209988 0.06649443611 0.002538588759" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r0_c3" type="box" group="3" pos="-0.005571209988 0.06649443611 -0.01640418876" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r0_c4" type="box" group="3" pos="-0.006203654881 0.06649667916 -0.03408576596" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r0_c5" type="box" group="3" pos="-0.006203654881 0.06649667916 -0.0520461647" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r1_c0" type="box" group="3" pos="0.0119402 0.06643226861 0.03836893793" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r1_c1" type="box" group="3" pos="0.0119402 0.06643226861 0.02040854" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r1_c2" type="box" group="3" pos="0.01257264486 0.06643002055 0.00272696" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r1_c3" type="box" group="3" pos="0.01257264486 0.06643002055 -0.01659256" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r1_c4" type="box" group="3" pos="0.0119402 0.06643226861 -0.03427414" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r1_c5" type="box" group="3" pos="0.0119402 0.06643226861 -0.05223453821" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r2_c0" type="box" group="3" pos="0.02979060793 0.06636889195 0.03822582124" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r2_c1" type="box" group="3" pos="0.02979060793 0.06636889195 0.02026542207" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r2_c2" type="box" group="3" pos="0.0304230529 0.06636665055 0.002583842074" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r2_c3" type="box" group="3" pos="0.0304230529 0.06636665055 -0.01644944207" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r2_c4" type="box" group="3" pos="0.02979060793 0.06636889195 -0.03413102207" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r2_c5" type="box" group="3" pos="0.02979060793 0.06636889195 -0.05209142207" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r3_c0" type="box" group="3" pos="0.04751090653 0.06630598888 0.03822582124" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r3_c1" type="box" group="3" pos="0.04751090653 0.06630598888 0.02026542207" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r3_c2" type="box" group="3" pos="0.04814335166 0.06630374222 0.002583842074" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r3_c3" type="box" group="3" pos="0.04814335166 0.06630374222 -0.01644944207" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r3_c4" type="box" group="3" pos="0.04751090653 0.06630598888 -0.03413102207" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
+        <site name="machine_well_r3_c5" type="box" group="3" pos="0.04751090653 0.06630598888 -0.05209142207" quat="0.707106810 -0.707106750 0.000000000 0.000000000" size="0.003 0.003 0.003" rgba="0 0 1 0" />
         <geom name="thermoblock_surface_0" type="mesh" mesh="aligned_collision_273" pos="-0.02862012833 0.07644657833 -0.04318346" class="collision" condim="4" friction="1 0.002 0.0001" solimp="0.998 0.998" solref="0.001 1" />
         <geom name="thermoblock_surface_1" type="mesh" mesh="aligned_collision_274" pos="-0.030758185 0.0739011925 -0.047997815" class="collision" condim="4" friction="1 0.002 0.0001" solimp="0.998 0.998" solref="0.001 1" />
         <geom name="thermoblock_surface_2" type="mesh" mesh="aligned_collision_275" pos="-0.0305582175 0.0746432875 -0.047971865" class="collision" condim="4" friction="1 0.002 0.0001" solimp="0.998 0.998" solref="0.001 1" />

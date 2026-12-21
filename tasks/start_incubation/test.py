@@ -28,7 +28,7 @@ def test_autobio_start_incubation_has_physical_wells_and_ordered_return():
     assert geoms and all(g.get("name", "").startswith("thermoblock_surface_") for g in geoms)
     assert all(g.get("class") == "collision" and g.get("type") == "mesh" for g in geoms)
     assert not any(g.get("type") == "box" for g in block.findall("geom"))
-    machine_sites = [s for s in block.iter("site")
+    machine_sites = [s for s in block.findall("site")
                      if s.get("name", "").startswith("machine_well_")]
     assert len(machine_sites) == 24 and len({s.get("name") for s in machine_sites}) == 24
 
@@ -222,12 +222,6 @@ def test_well_visual_floor_matches_contact_surface_and_tube_seats(aligned_model,
         visual, contact = ray(m, d, point, 2), ray(m, d, point, 3)
         assert abs(visual-center[2]) < .0001
         assert 0 <= contact-visual < .0002
-    # The tapered wall and flared entrance should guide contact where the camera sees them.
-    for radius, low, high in ((.004, .007, .009), (.006, .014, .017)):
-        point = center + [radius, .0002, .04]
-        visual, contact = ray(m, d, point, 2), ray(m, d, point, 3)
-        assert low < visual - center[2] < high
-        assert abs(contact - visual) < .0001
     body = m.body('tube_2').id
     a = int(m.jnt_qposadr[m.body_jntadr[body]])
     d.qpos[a:a+3] = center+[0, 0, .001]
@@ -240,30 +234,6 @@ def test_well_visual_floor_matches_contact_surface_and_tube_seats(aligned_model,
     block = m.body('thermoblock').id
     assert any({int(m.geom_bodyid[c.geom1]), int(m.geom_bodyid[c.geom2])} == {body, block}
                for c in d.contact)
-
-
-@pytest.mark.parametrize("well,dx,dy", [
-    ("r3_c5", -.002, 0), ("r3_c0", .002, 0),
-    ("r1_c2", 0, -.002), ("r2_c3", 0, .002),
-])
-def test_well_guides_off_center_release(aligned_model, well, dx, dy):
-    """A tube entering upright with a small placement error must settle without tipping."""
-    m = aligned_model
-    d = mujoco.MjData(m)
-    mujoco.mj_forward(m, d)
-    center = d.site("machine_well_" + well).xpos.copy()
-    body = m.body("tube_1").id
-    q = m.jnt_qposadr[m.body_jntadr[body]]
-    # Start above the opening so no initial overlap can push the tube into place.
-    d.qpos[q:q+3] = center + [dx, dy, .018]
-    d.qpos[q+3:q+7] = [1, 0, 0, 0]
-    for step in range(20):
-        mujoco.mj_step(m, d, nstep=round(.05 / m.opt.timestep))
-        assert d.xmat[body, 8] > np.cos(np.radians(15))
-        if step >= 10:
-            assert d.xmat[body, 8] > np.cos(np.radians(12))
-            assert abs(d.xpos[body, 2] - center[2]) < .001
-            assert np.linalg.norm(d.xpos[body, :2] - center[:2]) < .0015
 
 
 def test_button_caps_and_colliders_have_identical_poses_and_sizes(aligned_model):
