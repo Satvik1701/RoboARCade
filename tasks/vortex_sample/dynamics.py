@@ -1,7 +1,7 @@
 """The vortex mixer's motor and display.
 
-The vortex mixer: motor and display for the declared eccentric cup. The knob picks a speed, the switch runs it,
-and a tube held pressed in the cup mixes; a lamp and a tilting liquid show the progress. task.json's `vortex`
+The vortex mixer: motor and display for the declared eccentric holder. The knob picks a speed, the switch runs it,
+and a tube left standing in the holder mixes; a lamp and a tilting liquid show the progress. task.json's `vortex`
 declares the joints, geoms, speeds and thresholds."""
 import mujoco
 import numpy as np
@@ -18,6 +18,7 @@ class Dynamics:
         self.knob = m.joint(c["knob"]).qposadr[0]
         self.velocity = m.joint(c["joint"]).dofadr[0]
         self.cup = set(map(int, env._subtree_geoms(c["cup"])))
+        self.holder = {g for g in self.cup if m.geom(g).name.startswith("holder_")}
         root = int(m.body_rootid[m.body(c["cup"]).id])
         self.instrument = set(map(int, env._subtree_geoms(m.body(root).name)))
         self.sample = set(map(int, env._subtree_geoms(c["sample"])))
@@ -49,7 +50,7 @@ class Dynamics:
             mujoco.mj_contactForce(env.model, env.data, i, wrench)
             normal = max(0.0, float(wrench[0]))
             total += normal
-            if other in self.sample:
+            if other in self.sample and (g1 in self.holder or g2 in self.holder):
                 sample += normal
         return total, sample
 
@@ -73,7 +74,7 @@ class Dynamics:
             on or touch and total >= c["touch_force"]) else 0.0
         speed = float(d.qvel[self.velocity])
         mixing = (on or touch) and sample >= c["touch_force"] and (
-            speed >= c["mix_rpm"] * np.pi / 30) and _grasped(env, c["sample"])
+            speed >= c["mix_rpm"] * np.pi / 30) and not _grasped(env, c["sample"])
         if off:
             state[0] = 0
         elif mixing:

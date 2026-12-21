@@ -3,7 +3,7 @@
  "family": "autobio",
  "category": "real_world",
  "name": "vortex_sample",
- "language": "Set the vortex mixer to at least half speed. Hold the tube against the cup until the lamp turns green. Return the tube to the rack and switch off the mixer.",
+ "language": "Stand the tube in the orange holder on top of the mixer and let go of it. Set the vortex mixer's speed knob to at least half speed and switch the mixer on. Wait until the lamp turns green, which indicates that the mixing is done. Switch the mixer off with its switch, leaving the speed knob where it is, and put the tube back in the rack. Keep the tube roughly upright throughout.",
  "scene": "scene.xml",
  "support": [
   "table"
@@ -85,9 +85,9 @@
    600,
    3200
   ],
-  "touch_force": 0.2,
+  "touch_force": 0.05,
   "mix_rpm": 1600,
-  "mix_steps": 5,
+  "mix_steps": 40,
   "stop_speed": 1.0,
   "state_index": 0,
   "lamp": "mix_lamp",
@@ -153,38 +153,14 @@
  "success": {
   "pred": "sequence",
   "invariant": {
-   "pred": "all",
-   "of": [
-    {
-     "pred": "axis_up",
-     "obj": "tube",
-     "axis": [
-      0,
-      0,
-      1
-     ],
-     "tol_deg": 15.0
-    },
-    {
-     "pred": "any",
-     "of": [
-      {
-       "pred": "not",
-       "of": {
-        "pred": "robot_clear",
-        "bodies": [
-         "tube"
-        ]
-       }
-      },
-      {
-       "pred": "touching_part",
-       "a": "tube",
-       "b": "tube_rack"
-      }
-     ]
-    }
-   ]
+   "pred": "axis_up",
+   "obj": "tube",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "tol_deg": 30.0
   },
   "of": [
    {
@@ -227,8 +203,8 @@
      {
       "pred": "userdata_in",
       "index": 0,
-      "lo": 5,
-      "hi": 5
+      "lo": 40,
+      "hi": 40
      },
      {
       "pred": "joint_in",
@@ -271,7 +247,7 @@
       "size": [
        0.0947,
        0.032,
-       0.008
+       0.015
       ]
      },
      {
@@ -282,7 +258,7 @@
        0,
        1
       ],
-      "tol_deg": 15.0
+      "tol_deg": 30.0
      },
      {
       "pred": "robot_clear",
