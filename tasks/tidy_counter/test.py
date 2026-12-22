@@ -1,6 +1,31 @@
 """Tests of the tidy_counter task."""
 
 
+def test_drawer_rails_resist_drift_but_move_in_both_directions():
+    import mujoco
+    import numpy as np
+    from core.sim_env import SimEnv
+
+    env = SimEnv("tidy_counter", seed=0)
+    env.reset(seed=0)
+    m, d = env.model, env.data
+    joints = [m.joint(f"wooden_cabinet_1_{level}_level") for level in ("top", "middle", "bottom")]
+    dofs = [j.dofadr[0] for j in joints]
+    positions = [j.qposadr[0] for j in joints]
+
+    def travel(force):
+        start = d.qpos[positions]
+        d.qfrc_applied[dofs] = force
+        mujoco.mj_step(m, d, nstep=round(1 / m.opt.timestep))
+        return d.qpos[positions] - start
+
+    # Estimate rail resistance at 1% of each 3 kg drawer's weight (0.3 N).
+    # Negative force opens the drawers. Check motion over one second per load.
+    assert np.all(np.abs(travel(-0.2)) < 0.00005)
+    assert np.all(travel(-1.0) < -0.01)
+    assert np.all(travel(1.0) > 0.01)
+
+
 def test_closed_hand_pushing_cabinet_holds_steady():
     import numpy as np
     from scipy.spatial.transform import Rotation
