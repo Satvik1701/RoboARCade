@@ -23,10 +23,11 @@
   "erosion_m": 0.0005,
   "erosion_mm": 0.5,
   "total_mate_slack_mm": 1.0,
-  "hulls_kept_full": 70
+  "hulls_kept_full": 70,
+  "part0": "Six-dimensional contacts enable 0.3 mm rolling resistance while the loose part is on its side. Explicit socket contacts are unchanged."
  },
  "files": {
-  "scene.xml": "4971886217d00f21",
+  "scene.xml": "2cac6021a51317f2",
   "task.json": "294f0e860677ff8f"
  },
  "mjfit": {

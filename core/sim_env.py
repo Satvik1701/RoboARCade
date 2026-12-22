@@ -480,7 +480,8 @@ class SimEnv(Layout):
         targets = set()
         for name in body_names:
             bid = m.body(name).id
-            while bid and not m.body_jntnum[bid]:
+            # A fixed fixture is its own contact target, not the world body.
+            while m.body_parentid[bid] and not m.body_jntnum[bid]:
                 bid = m.body_parentid[bid]
             targets.add(bid)
 

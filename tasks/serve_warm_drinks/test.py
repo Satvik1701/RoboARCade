@@ -13,6 +13,29 @@ import pytest
 from core.grade_episode import PressEdge, make_checker
 from core.tasks import TASKS, load_scene
 from helpers import _pack_env
+from core.sim_env import SimEnv
+
+
+def test_yellow_mug_rights_itself_and_stops_after_handle_side_release():
+    # Use the authored layout so the tipped mug has clear table space.
+    env = SimEnv("serve_warm_drinks", seed=178096)
+    env.reset(seed=178096, randomize_init=False)
+    m, d = env.model, env.data
+    mug = "white_yellow_mug_1_main"
+    q, v = env._obj_qadr[mug], env._obj_dofadr[mug]
+    angle = np.radians(27)
+    d.qpos[q + 2] = d.site("table_top").xpos[2] + 0.005
+    d.qpos[q + 3:q + 7] = [np.cos(angle / 2), 0, np.sin(angle / 2), 0]
+    d.qvel[v:v + 6] = 0
+    env.forward()
+    mug_body = d.body(mug)
+    mujoco.mj_step(m, d, nstep=round(3 / m.opt.timestep))
+    pos, quat = mug_body.xpos.copy(), mug_body.xquat.copy()
+    for _ in range(10):
+        mujoco.mj_step(m, d, nstep=round(1 / m.opt.timestep))
+        assert mug_body.xmat[-1] > np.cos(np.radians(2))
+        assert np.linalg.norm(mug_body.xpos - pos) < 0.0001
+        assert abs(mug_body.xquat @ quat) > np.cos(np.radians(0.1) / 2)
 
 
 def test_press_edge_latches_only_with_live_conditions():

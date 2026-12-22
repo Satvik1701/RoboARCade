@@ -22,10 +22,24 @@
   "erosion_m": 0.0,
   "erosion_mm": 0.0,
   "total_mate_slack_mm": 0.0,
-  "hulls_kept_full": 0
+  "hulls_kept_full": 0,
+  "stray_gamepad": "Six-dimensional contacts enable 0.3 mm rolling resistance on the loose distractor.",
+  "post_mesh_scale": {
+   "part2": [
+    0.95,
+    0.95,
+    1
+   ],
+   "part3": [
+    0.95,
+    0.95,
+    1
+   ]
+  },
+  "post_rolling": "The two posts use six-dimensional contacts to activate their 0.2 mm rolling resistance during settling."
  },
  "files": {
-  "scene.xml": "46a45e4229a63c66",
+  "scene.xml": "7ce988d669aca051",
   "task.json": "e00b05eaaaa0ebe7"
  }
 }

@@ -1156,7 +1156,7 @@
         <site name="wooden_cabinet_1_body_region" pos="0.004 0.0015 0.114" size="0.127 0.1105 0.109" type="box" rgba="0.8 0.8 0 0" />
         <body name="wooden_cabinet_1_cabinet_top">
           <inertial pos="0 0 0" mass="3" diaginertia="1 1 1" />
-          <joint name="wooden_cabinet_1_top_level" pos="0 0 0" axis="0 1 0" type="slide" limited="true" range="-0.16 0.01" damping="50" />
+          <joint name="wooden_cabinet_1_top_level" pos="0 0 0" axis="0 1 0" type="slide" limited="true" range="-0.16 0.01" damping="50" frictionloss="0.3" solimpfriction="0.999 0.999 0.001" />
           <geom name="wooden_cabinet_1_g10" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="100" material="wooden_cabinet_1_wooden_cabinet_top" mesh="wooden_cabinet_1_wooden_cabinet_top_vis" />
           <geom name="wooden_cabinet_1_g11" size="0.00271 0.03427 0.10934" pos="0.00334 -0.07524 0.18309" quat="0.5 0.5 -0.5 -0.5" type="box" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" />
           <geom name="wooden_cabinet_1_g12" size="0.00356 0.03214 0.10679" pos="0.00334 -0.06839 0.18358" quat="0.5 0.5 0.5 0.5" type="box" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" />
@@ -1172,7 +1172,7 @@
         </body>
         <body name="wooden_cabinet_1_cabinet_middle">
           <inertial pos="0 0 0" mass="3" diaginertia="1 1 1" />
-          <joint name="wooden_cabinet_1_middle_level" pos="0 0 0" axis="0 1 0" type="slide" limited="true" range="-0.16 0.01" damping="50" />
+          <joint name="wooden_cabinet_1_middle_level" pos="0 0 0" axis="0 1 0" type="slide" limited="true" range="-0.16 0.01" damping="50" frictionloss="0.3" solimpfriction="0.999 0.999 0.001" />
           <geom name="wooden_cabinet_1_g21" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="100" material="wooden_cabinet_1_wooden_cabinet_middle" mesh="wooden_cabinet_1_wooden_cabinet_middle_vis" />
           <geom name="wooden_cabinet_1_g22" size="0.00271 0.03427 0.10934" pos="0.00334 -0.07524 0.11338" quat="0.5 0.5 -0.5 -0.5" type="box" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" />
           <geom name="wooden_cabinet_1_g23" size="0.00356 0.03214 0.10679" pos="0.00334 0.09077 0.11387" quat="0.5 0.5 0.5 0.5" type="box" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" />
@@ -1188,7 +1188,7 @@
         </body>
         <body name="wooden_cabinet_1_cabinet_bottom">
           <inertial pos="0 0 0" mass="3" diaginertia="1 1 1" />
-          <joint name="wooden_cabinet_1_bottom_level" pos="0 0 0" axis="0 1 0" type="slide" limited="true" range="-0.16 0.01" damping="50" />
+          <joint name="wooden_cabinet_1_bottom_level" pos="0 0 0" axis="0 1 0" type="slide" limited="true" range="-0.16 0.01" damping="50" frictionloss="0.3" solimpfriction="0.999 0.999 0.001" />
           <geom name="wooden_cabinet_1_g32" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="100" material="wooden_cabinet_1_wooden_cabinet_bottom" mesh="wooden_cabinet_1_wooden_cabinet_bottom_vis" />
           <geom name="wooden_cabinet_1_g33" size="0.00271 0.03427 0.10934" pos="0.00334 -0.07524 0.04476" quat="0.5 0.5 -0.5 -0.5" type="box" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" />
           <geom name="wooden_cabinet_1_g34" size="0.00356 0.03214 0.10679" pos="0.00334 0.09077 0.04525" quat="0.5 0.5 0.5 0.5" type="box" friction="0.95 0.3 0.1" solref="0.001" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" />

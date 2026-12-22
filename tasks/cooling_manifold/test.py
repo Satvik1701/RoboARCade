@@ -59,9 +59,11 @@ def test_contact_retry_exemption_requires_closed_grasp():
 
     payload = {int(g) for g in env._obj_geoms[PIECE]}
     assert env.ctl._held_payload_geoms(arm) == payload
+    assert env.model.body(PIECE).id in env.ctl._payload(arm)[0]
 
     env.curr_gripper_open[arm] = 1
     assert env.ctl._held_payload_geoms(arm) == set()
+    assert env.ctl._payload(arm) is None
 
 
 def run_grip_trial(spawn, case=None, n_poses=GRIP_POSES, seed=0, verbose=False):
